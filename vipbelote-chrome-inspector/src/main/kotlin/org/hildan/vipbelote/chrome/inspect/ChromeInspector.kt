@@ -1,6 +1,7 @@
 package org.hildan.vipbelote.chrome.inspect
 
 import kotlinx.coroutines.flow.*
+import org.hildan.chrome.devtools.ChromeDP
 import org.hildan.chrome.devtools.domains.target.*
 import org.hildan.chrome.devtools.protocol.*
 import org.hildan.chrome.devtools.sessions.*
@@ -48,8 +49,8 @@ suspend fun main() {
 }
 
 private suspend fun connectToChrome() = try {
-    ChromeDPClient().webSocket()
-} catch (e: ConnectException) {
+    ChromeDP.connect("http://localhost:9222")
+} catch (_: ConnectException) {
     System.err.println("Couldn't connect to Chrome, is the debugger enabled?")
     exitProcess(1)
 }
