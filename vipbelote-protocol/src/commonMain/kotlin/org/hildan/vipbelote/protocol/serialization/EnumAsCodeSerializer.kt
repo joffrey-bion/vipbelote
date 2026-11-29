@@ -5,7 +5,7 @@ import kotlinx.serialization.descriptors.*
 import kotlinx.serialization.encoding.*
 import kotlin.enums.*
 
-internal open class EnumAsCodeSerializer<E : Enum<E>>(
+open class EnumAsCodeSerializer<E : Enum<E>>(
     private val entries: EnumEntries<E>,
     private val getCode: E.() -> Int,
 ) : KSerializer<E> {

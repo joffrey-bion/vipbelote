@@ -198,7 +198,7 @@ enum class Rank(val serializedCode: Int, val displayName: String, val primeRank:
     Ace(serializedCode = 97, displayName = "A", primeRank = 6),
 }
 
-private class RankEnumSerializer : EnumAsCodeSerializer<Rank>(Rank.entries, { serializedCode })
+class RankEnumSerializer : EnumAsCodeSerializer<Rank>(Rank.entries, { serializedCode })
 
 @Serializable(with = SuitEnumSerializer::class)
 enum class Suit(val serializedCode: Int, val filledChar: String, val frameChar: String) {
@@ -208,7 +208,7 @@ enum class Suit(val serializedCode: Int, val filledChar: String, val frameChar: 
     Spades(serializedCode = 115, filledChar = "♠", frameChar = "♤"),
 }
 
-private class SuitEnumSerializer : EnumAsCodeSerializer<Suit>(Suit.entries, { serializedCode })
+class SuitEnumSerializer : EnumAsCodeSerializer<Suit>(Suit.entries, { serializedCode })
 
 @Serializable
 data class EndOfRound(
