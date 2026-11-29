@@ -14,5 +14,7 @@ jobs:
     uses: joffrey-bion/gh-workflows/.github/workflows/dependabot-pr-post-processing.yml@main
     with:
       auto-merge: all
+      # No WASM in this project, so we override to just do the JS part
+      update-kotlin-lock-files-command: './gradlew kotlinUpgradeYarnLock'
     secrets:
       github-token: ${{ secrets.GH_PAT_FOR_DEPENDABOT }}
